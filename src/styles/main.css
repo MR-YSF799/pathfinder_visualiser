@@ -1,0 +1,408 @@
+/**
+ * Styles principaux pour Pathfinding Visualizer
+ */
+
+/* Reset et base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* App Container */
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Visualizer Layout */
+.visualizer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  height: 60px;
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.navbar-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 15px;
+}
+
+/* Visualizer Content */
+.visualizer-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Control Panel */
+.control-panel {
+  width: 250px;
+  background-color: #ecf0f1;
+  padding: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 2px solid #bdc3c7;
+}
+
+.control-section {
+  margin-bottom: 25px;
+}
+
+.control-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2c3e50;
+}
+
+/* Algorithm Select */
+.algorithm-select {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 2px solid #bdc3c7;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.algorithm-select:hover:not(:disabled) {
+  border-color: #3498db;
+}
+
+.algorithm-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 10px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #3498db;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #7f8c8d;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+  padding: 8px 20px;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Legend */
+.legend {
+  margin-top: 10px;
+}
+
+.legend-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2c3e50;
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.legend-symbol {
+  font-size: 16px;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid #bdc3c7;
+}
+
+.legend-label {
+  color: #34495e;
+  font-weight: 500;
+}
+
+/* Statistics */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 8px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid #bdc3c7;
+}
+
+.stat-label {
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.stat-value {
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+/* Instructions */
+.instructions {
+  list-style-position: inside;
+  font-size: 13px;
+  color: #34495e;
+  line-height: 1.6;
+}
+
+.instructions li {
+  margin-bottom: 6px;
+}
+
+/* Grid Container */
+.grid-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  overflow: auto;
+  padding: 20px;
+}
+
+.grid {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 3px solid #34495e;
+  border-radius: 8px;
+  user-select: none;
+  background-color: white;
+}
+
+/* Cells */
+.cell {
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cell-default {
+  background-color: white;
+}
+
+.cell-default:hover {
+  background-color: #ecf0f1;
+  transform: scale(1.05);
+}
+
+.cell-start {
+  background-color: #4caf50;
+  animation: pulse 1.5s infinite;
+  cursor: move;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.cell-end {
+  background-color: #f44336;
+  animation: pulse 1.5s infinite;
+  cursor: move;
+  box-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+}
+
+.cell-wall {
+  background-color: #212121;
+  transition: background-color 0.2s ease;
+}
+
+.cell-visited {
+  background-color: #2196f3;
+  animation: fadeIn 0.3s ease;
+}
+
+.cell-path {
+  background-color: #ffeb3b;
+  animation: pathPulse 0.5s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pathPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .control-panel {
+    width: 220px;
+    padding: 15px;
+  }
+
+  .navbar-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .visualizer-content {
+    flex-direction: column;
+  }
+
+  .control-panel {
+    width: 100%;
+    max-height: 300px;
+    border-right: none;
+    border-bottom: 2px solid #bdc3c7;
+  }
+
+  .navbar {
+    height: auto;
+    padding: 15px;
+  }
+
+  .navbar-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Scrollbar */
+.control-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.control-panel::-webkit-scrollbar-track {
+  background: #e0e0e0;
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+  background: #95a5a6;
+  border-radius: 4px;
+}
+
+.control-panel::-webkit-scrollbar-thumb:hover {
+  background: #7f8c8d;
+}
